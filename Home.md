@@ -1,6 +1,6 @@
 Welcome to the ArchipelagoSphereTracker wiki!
 
-# 📚 Commandes Slash – Bot Archipelago
+# 📚 Commandes Slash – Bot Archipelago - FR
 
 Voici la liste complète des commandes disponibles via les **slash commands**, regroupées par catégorie pour une meilleure lisibilité.
 
@@ -77,7 +77,7 @@ Voici la liste complète des commandes disponibles via les **slash commands**, r
 
 ---
 
-# 📚 Slash Commands – Archipelago Bot
+# 📚 Slash Commands – Archipelago Bot - EN
 
 This page lists all available **slash commands**, grouped by category for clarity and ease of use.
 
