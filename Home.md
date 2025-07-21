@@ -39,7 +39,7 @@ Voici la liste complète des commandes disponibles via les **slash commands**, r
 | Commande | Description | Action |
 |----------|-------------|-------------|
 | `/add-url` | Ajoute une URL et crée un thread (options : `url`, `thread-name`, `thread-type`, `silent`) | Channel |
-| `/delete-url` | Supprime une URL, les alias et le récap associé | Channel |
+| `/delete-url` | Supprime une URL, les alias et le récap associé | Thread |
 
 ---
 
@@ -121,7 +121,7 @@ This page lists all available **slash commands**, grouped by category for clarit
 | Commande | Description | Action |
 |----------|-------------|-------------|
 | `/add-url` | Add a URL and create a thread (options: `url`, `thread-name`, `thread-type`, `silent`) | Channel |
-| `/delete-url` | Delete a URL along with its aliases and recap info | Channel |
+| `/delete-url` | Delete a URL along with its aliases and recap info | Thread |
 
 ---
 
