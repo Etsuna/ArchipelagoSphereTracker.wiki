@@ -1,4 +1,4 @@
-Allez sur le site : https://discord.com/developers/docs/intro et créez un compte.
+Allez sur le site : https://discord.com/developers/docs/intro et connectez vous ou créez un compte.
 1. Sélectionnez "Application"
 
 <img width="450" alt="Sélection Application" src="https://github.com/user-attachments/assets/5514984d-87e1-49e7-8654-fcfd53ccd18b" />
