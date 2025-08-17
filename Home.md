@@ -68,6 +68,8 @@ Voici la liste complète des commandes disponibles via les **slash commands**, r
 | `/send-apworld` | Envoie ou remplace un fichier APWorld sur le serveur | Channel |
 | `/generate-with-zip` | Génère un multiworld à partir d’un fichier ZIP | Channel |
 | `/generate` | Génère un multiworld à partir des fichiers YAML déjà présents sur le serveur | Channel |
+| `/test-generate` | Test la génèration un multiworld à partir des fichiers YAML déjà présents sur le serveur | Channel |
+
 
 ---
 
@@ -150,6 +152,7 @@ This page lists all available **slash commands**, grouped by category for clarit
 | `/send-apworld` | Upload or replace an APWorld file on the server | Channel |
 | `/generate-with-zip` | Generate a multiworld from a ZIP file containing YAMLs | Channel |
 | `/generate` | Generate a multiworld from existing server-side YAMLs | Channel |
+| `/test-generate` | Test generating a multiworld from the YAML files already present on the server | Channel |
 
 ---
 
