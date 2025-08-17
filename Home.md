@@ -77,7 +77,7 @@ Voici la liste complète des commandes disponibles via les **slash commands**, r
 
 - Plusieurs commandes utilisent l’option `alias` en autocomplétion.
 - Certaines commandes acceptent des fichiers en pièce jointe (`Attachment`).
-- Pour les threads, l'option `thread-type` propose `"Public"` ou `"Private"` comme choix.
+- Pour les threads, l'option `thread-type` propose `"Public"` ou `"Privé"` comme choix.
 
 ---
 
