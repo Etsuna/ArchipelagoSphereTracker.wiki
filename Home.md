@@ -13,7 +13,7 @@ Voici la liste complète des commandes disponibles via les **slash commands**, r
 | Commande | Description | Action |
 |----------|-------------|-------------|
 | `/get-aliases` | Récupère la liste des alias | Thread |
-| `/add-alias` | Ajoute un alias avec l’option `skip_useless_mention` | Thread |
+| `/add-alias` | Ajoute un alias avec l’option `skip_useless_mention` (le skip est disponible qu'en mode Archipelago) | Thread |
 | `/delete-alias` | Supprime un alias | Thread |
 | `/get-patch` | Récupère un patch pour un alias | Thread |
 | `/list-items` | Liste les items associés à un alias | Thread |
@@ -97,7 +97,7 @@ This page lists all available **slash commands**, grouped by category for clarit
 | Commande | Description | Action |
 |----------|-------------|-------------|
 | `/get-aliases` | Get the list of aliases | Thread |
-| `/add-alias` | Add a new alias with the `skip_useless_mention` option | Thread |
+| `/add-alias` | Add a new alias with the `skip_useless_mention` option (this option is only available for Archipelago Mode) | Thread |
 | `/delete-alias` | Delete an alias | Thread |
 | `/get-patch` | Get a patch for an alias | Thread |
 | `/list-items` | List all items linked to an alias | Thread |
