@@ -52,7 +52,7 @@ Voici la liste complète des commandes disponibles via les **slash commands**, r
 
 ---
 
-## 📄 Fichiers YAML / APWorld
+## 📄 Fichiers YAML / APWorld (Seulement pour le Mode Archipelago)
 
 | Commande | Description | Action |
 |----------|-------------|-------------|
@@ -136,7 +136,7 @@ This page lists all available **slash commands**, grouped by category for clarit
 
 ---
 
-## 📄 YAML & APWorld File Management
+## 📄 YAML & APWorld File Management (Only for Archipelago Mode)
 
 | Commande | Description | Action |
 |----------|-------------|-------------|
