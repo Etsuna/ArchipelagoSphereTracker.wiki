@@ -19,7 +19,6 @@ Welcome to the ArchipelagoSphereTracker wiki!
    - `/info` pour les méta‑informations de votre Archipelago.
 3. **Gérer les alias** :
    - `/get-aliases`, `/add-alias`, `/delete-alias`, `/get-patch`, `/list-items`.
-   - **Note** : l’option `skip_useless_mention` de `/add-alias` est **disponible uniquement en Mode Archipelago**.
 4. **Récap / Nettoyage** :
    - `/recap`, `/recap-and-clean`, `/clean`, `/recap-all`, `/clean-all`.
 5. **(Archipelago)** Gérer YAML/APWorld et **générer** :
@@ -125,7 +124,7 @@ flowchart TD
 | Commande | Description | Action |
 |----------|-------------|-------------|
 | `/get-aliases` | Récupère la liste des alias | Thread |
-| `/add-alias` | Ajoute un alias avec l’option `skip_useless_mention` *(disponible qu'en mode Archipelago)* | Thread |
+| `/add-alias` | Ajoute un alias avec l’option `skip_useless_mention` | Thread |
 | `/delete-alias` | Supprime un alias | Thread |
 | `/get-patch` | Récupère un patch pour un alias | Thread |
 | `/list-items` | Liste les items associés à un alias | Thread |
@@ -179,7 +178,7 @@ flowchart TD
 | Command | Description | Action |
 |----------|-------------|-------------|
 | `/get-aliases` | Get the list of aliases | Thread |
-| `/add-alias` | Add a new alias with `skip_useless_mention` *(only in Archipelago Mode)* | Thread |
+| `/add-alias` | Add a new alias with `skip_useless_mention` | Thread |
 | `/delete-alias` | Delete an alias | Thread |
 | `/get-patch` | Get a patch for an alias | Thread |
 | `/list-items` | List all items linked to an alias | Thread |
@@ -254,7 +253,6 @@ Tout commence par **`/add-url`** où l’on fournit l’URL de room *(ex : `htt
    - `/info` for Archipelago meta information.
 3. **Manage aliases**
    - `/get-aliases`, `/add-alias`, `/delete-alias`, `/get-patch`, `/list-items`.
-   - **Note**: `/add-alias` option `skip_useless_mention` is **only available in Archipelago Mode**.
 4. **Recap / Clean**
    - `/recap`, `/recap-and-clean`, `/clean`, `/recap-all`, `/clean-all`.
 5. **(Archipelago)** Files and **generation**
@@ -357,7 +355,7 @@ flowchart TD
 | Command | Description | Action |
 |----------|-------------|-------------|
 | `/get-aliases` | Get the list of aliases | Thread |
-| `/add-alias` | Add a new alias with `skip_useless_mention` *(Archipelago only)* | Thread |
+| `/add-alias` | Add a new alias with `skip_useless_mention` | Thread |
 | `/delete-alias` | Delete an alias | Thread |
 | `/get-patch` | Get a patch for an alias | Thread |
 | `/list-items` | List all items linked to an alias | Thread |
