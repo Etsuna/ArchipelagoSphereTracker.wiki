@@ -6,6 +6,7 @@
 # 🧭 Gestion du bot en **Mode Normal** et **Mode Archipelago**
 
 Exemple : 
+
 <img width="599" height="1014" alt="image" src="https://github.com/user-attachments/assets/96ac1a69-9824-4a2a-a7ec-d6acd42d9bab" />
 
 
@@ -55,9 +56,10 @@ Exemple :
 
 1. **Création** : `/add-url` en **Channel** → création d’un **thread**.
 <img width="630" height="170" alt="image" src="https://github.com/user-attachments/assets/e0aee5e6-7135-4edf-9d73-f1066cbd55cd" />
-<img width="599" height="349" alt="image" src="https://github.com/user-attachments/assets/da4d1703-d4d8-4766-8366-87cbff9c5d26" />
-<img width="559" height="1105" alt="image" src="https://github.com/user-attachments/assets/22b6b62a-b530-43f6-9de4-b8d680e3e5cf" />
 
+<img width="599" height="349" alt="image" src="https://github.com/user-attachments/assets/da4d1703-d4d8-4766-8366-87cbff9c5d26" />
+
+<img width="559" height="1105" alt="image" src="https://github.com/user-attachments/assets/22b6b62a-b530-43f6-9de4-b8d680e3e5cf" />
 
 2. **Initialisation** : le bot indexe l’URL, affiche l’état via `/status-games-list` et envoie le lien Discord de support via `/discord`.
 3. **Alias** : création et maintenance d’alias pour lier joueurs et items.
@@ -83,6 +85,7 @@ Exemple :
 - **Unitaires** : `/recap`, `/clean` sur un alias/jeu donné.
 - **Groupés** : `/recap-and-clean` pour enchaîner, `/recap-all` et `/clean-all` pour balayer tout le suivi.
 - **Filtrer du bruit** : utilisez `/excluded-item` pour ignorer des items spécifiques pour un alias, `/excluded-item-list` pour voir ce qui est filtré et `/delete-excluded-item` pour réactiver un item.
+
 <img width="617" height="1242" alt="image" src="https://github.com/user-attachments/assets/5f954079-e058-4186-81d0-484a99deb993" />
 
 
@@ -250,11 +253,14 @@ Exemple:
 ## 🔁 Room lifecycle
 1. **Creation**: `/add-url` in **Channel** → a **thread** is created.
 <img width="630" height="170" alt="image" src="https://github.com/user-attachments/assets/ee427039-7add-4413-8266-d2a2179ca126" />
+
 <img width="599" height="349" alt="image" src="https://github.com/user-attachments/assets/da4d1703-d4d8-4766-8366-87cbff9c5d26" />
+
 <img width="559" height="1105" alt="image" src="https://github.com/user-attachments/assets/22b6b62a-b530-43f6-9de4-b8d680e3e5cf" />
 
 2. **Initialization**: the bot indexes the URL, displays status via `/status-games-list`, and posts the support link with `/discord`.
 3. **Aliases**: create and maintain aliases to bind players and items.
+
 <img width="603" height="198" alt="image" src="https://github.com/user-attachments/assets/c424ddd1-0170-4b7d-b51a-62fd50ced75e" />
 
 4. **Ongoing tracking**: tune frequency, and use **Recap & Clean** commands inside the thread.
@@ -277,6 +283,7 @@ Exemple:
 - **Per‑target**: `/recap`, `/clean` for a specific alias/game.
 - **Batch**: `/recap-and-clean` to chain both, `/recap-all` and `/clean-all` to cover everything.
 - **Reduce noise**: use `/excluded-item` to ignore specific items for an alias, `/excluded-item-list` to review them, and `/delete-excluded-item` to re-enable an item.
+
 <img width="617" height="1242" alt="image" src="https://github.com/user-attachments/assets/5b34201e-24f6-4c47-9d5f-861f664292b7" />
 
 ---
