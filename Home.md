@@ -5,8 +5,6 @@
 
 # 🧭 Gestion du bot en **Mode Normal** et **Mode Archipelago**
 
-Exemple : 
-
 <img width="599" height="1014" alt="image" src="https://github.com/user-attachments/assets/96ac1a69-9824-4a2a-a7ec-d6acd42d9bab" />
 
 
