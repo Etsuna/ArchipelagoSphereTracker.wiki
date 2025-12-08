@@ -7,7 +7,6 @@
 
 <img width="599" height="1014" alt="image" src="https://github.com/user-attachments/assets/96ac1a69-9824-4a2a-a7ec-d6acd42d9bab" />
 
-
 > Guide d’usage complet du bot, du premier `/add-url` jusqu’aux recaps et à la génération.
 
 ---
@@ -203,7 +202,6 @@ flowchart TD
 
 # 🧭 Bot Management in **Normal Mode** and **Archipelago Mode**
 
-Exemple: 
 <img width="599" height="1014" alt="image" src="https://github.com/user-attachments/assets/96ac1a69-9824-4a2a-a7ec-d6acd42d9bab" />
 
 > Complete usage guide from the first `/add-url` through recap and generation.
