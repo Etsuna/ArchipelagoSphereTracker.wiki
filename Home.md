@@ -17,7 +17,7 @@
      - `thread-name`
      - `thread-type` *(Public/Privé)*
      - `auto-add-members` *(optionnel, thread public uniquement)*
-     - `silent` *(optionnel)*
+     - `silent`
      - `update-frequency-check` *(5m/15m/30m/1h/6h/12h/18h/1d)*
    - Effet : crée le **thread** dédié et initialise le suivi.
 2. **Ajuster la fréquence**
@@ -229,7 +229,7 @@ flowchart TD
      - `thread-name`
      - `thread-type` *(Public/Private)*
      - `auto-add-members` *(optional, public thread only)*
-     - `silent` *(optional)*
+     - `silent`
      - `update-frequency-check` *(5m/15m/30m/1h/6h/12h/18h/1d)*
    - Effect: creates a dedicated **thread** and initializes tracking.
 2. **Adjust frequency**
