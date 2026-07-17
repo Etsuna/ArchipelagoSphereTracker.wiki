@@ -113,7 +113,7 @@ flowchart TD
   B --> C[list-yamls / list-apworld / apworlds-info]
   B --> F[backup-yamls / backup-apworld]
   B --> D[test-generate]
-  D --> E[generate]
+  B --> E[generate]
   E --> |ok| G[Return Zip]
 ```
 
@@ -321,7 +321,7 @@ flowchart TD
   B --> C[list-yamls / list-apworld / apworlds-info]
   B --> F[backup-yamls / backup-apworld]
   B --> D[test-generate]
-  D --> E[generate]
+  B --> E[generate]
   E --> |ok| G[Return Zip]
 ```
 
