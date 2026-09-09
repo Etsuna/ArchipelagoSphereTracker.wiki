@@ -1,59 +1,11 @@
 # ArchipelagoSphereTracker
 
-[Français](#français) · [English](#english)
-
-ArchipelagoSphereTracker (AST) est un bot Discord qui suit les rooms Archipelago, publie les nouveaux objets et centralise la progression des joueurs. Toute l’interface Discord actuelle est regroupée dans une seule commande : `/ast`.
-
-```mermaid
-flowchart LR
-    U["Joueurs et organisateurs"] -->|"/ast"| D["Discord"]
-    U -->|"lien privé"| P["Portail Web AST"]
-    D --> B["Bot AST"]
-    P --> B
-    B --> W["API publiques du WebHost Archipelago"]
-    B --> S[("AST.db · SQLite")]
-    B --> T["Threads Discord et notifications"]
-    B -. "mode Archipelago uniquement" .-> A["YAML · APWorld · génération locale"]
-```
-
-## Français
-
-### Commencer rapidement
-
-1. Pour utiliser le bot public, [invitez AST](https://discord.com/oauth2/authorize?client_id=1408901673522430047) sur votre serveur.
-2. Dans un salon du serveur, lancez `/ast`.
-3. Un administrateur ou un membre ayant **Gérer le serveur** ouvre **Administration AST → Configurer une room**.
-4. Saisissez l’URL exacte `https://hote.example/room/<id>`, choisissez le thread, les notifications et la fréquence minimale, puis confirmez.
-5. Dans le thread créé, chaque joueur utilise **Mon espace → Mes slots** pour associer son ou ses slots.
-
-Plusieurs personnes peuvent associer le même slot, par exemple pour un jeu multi-joueur. Lorsqu’un objet arrive, AST mentionne toutes les personnes concernées selon leurs filtres et exclusions personnels.
-
-### Deux modes d’exécution
-
-| Mode | Usage | Fonctionnalités |
-|---|---|---|
-| **Normal** | Bot public ou instance de suivi multi-serveurs | Rooms, objets, hints, récaps, exclusions, portails, polling et administration |
-| **Archipelago** | Instance privée, normalement dédiée à un seul Discord | Tout le mode Normal, plus YAML, APWorld, génération et sauvegardes |
-
-Le mode Normal suffit pour suivre une room hébergée sur un WebHost Archipelago. AST lit les API Web publiques ; il ne se connecte pas au protocole de jeu Archipelago.
-
-### Où aller ensuite ?
-
-- [[Installation]] : bot public, instance personnelle, Windows, Linux et Discord Developer Portal.
-- [[Configuration]] : toutes les variables `.env`, reverse proxy et limite d’upload.
-- [[Centre de commandes AST|Centre-de-commandes-AST]] : arborescence complète de `/ast`.
-- [[Suivi des rooms]] : création, polling adaptatif, notifications et cycle de vie 7/14 jours.
-- [[Portail Web]] : liens privés, permissions et révocation.
-- [[Mode Archipelago]] : fichiers YAML/APWorld et génération.
-- [[Administration et sécurité|Administration-et-securite]] : rôles AST, propriétaire d’instance et modèle de sécurité.
-- [[Données et migrations|Donnees-et-migrations]] : SQLite, sauvegardes et ancienne migration de chiffrement.
-- [[Dépannage|Depannage]] : erreurs fréquentes, dont `413 Request Entity Too Large`.
-
----
+[English](#english) · [Français](#français)
 
 ## English
 
 ArchipelagoSphereTracker (AST) is a Discord bot that tracks Archipelago rooms, publishes newly received items, and centralizes player progress. The current Discord interface is exposed through one command: `/ast`.
+
 ```mermaid
 flowchart LR
     U["Players and organizers"] -->|"/ast"| D["Discord"]
@@ -85,4 +37,63 @@ Several people may associate the same slot, which is useful for multiplayer game
 
 Normal mode is enough to track a room hosted on an Archipelago WebHost. AST reads the public Web APIs and does not connect to the Archipelago game protocol.
 
-Continue with [[Installation]], [[Configuration]], [[AST command center|Centre-de-commandes-AST]], [[Room tracking|Suivi-des-rooms]], [[Web portal|Portail-Web]], [[Archipelago mode|Mode-Archipelago]], [[Administration and security|Administration-et-securite]], [[Data and migrations|Donnees-et-migrations]], or [[Troubleshooting|Depannage]].
+### Where to go next
+
+- [[Installation]]: public bot, self-hosted instance, Windows, Linux, and the Discord Developer Portal.
+- [[Configuration]]: every `.env` variable, reverse proxy setup, and upload limits.
+- [[AST command center|AST-command-center]]: the complete `/ast` navigation tree.
+- [[Room tracking|Room-tracking]]: room creation, adaptive polling, notifications, and the 7/14-day lifecycle.
+- [[Web portal|Web-portal]]: private links, permissions, and revocation.
+- [[Archipelago mode|Archipelago-mode]]: YAML/APWorld files and generation.
+- [[Administration and security|Administration-and-security]]: AST roles, the instance owner, and the security model.
+- [[Data and migrations|Data-and-migrations]]: SQLite, backups, and the former encryption migration.
+- [[Troubleshooting|Troubleshooting]]: common errors, including `413 Request Entity Too Large`.
+
+---
+
+## Français
+
+ArchipelagoSphereTracker (AST) est un bot Discord qui suit les rooms Archipelago, publie les nouveaux objets et centralise la progression des joueurs. Toute l’interface Discord actuelle est regroupée dans une seule commande : `/ast`.
+
+```mermaid
+flowchart LR
+    U["Joueurs et organisateurs"] -->|"/ast"| D["Discord"]
+    U -->|"lien privé"| P["Portail Web AST"]
+    D --> B["Bot AST"]
+    P --> B
+    B --> W["API publiques du WebHost Archipelago"]
+    B --> S[("AST.db · SQLite")]
+    B --> T["Threads Discord et notifications"]
+    B -. "mode Archipelago uniquement" .-> A["YAML · APWorld · génération locale"]
+```
+
+### Commencer rapidement
+
+1. Pour utiliser le bot public, [invitez AST](https://discord.com/oauth2/authorize?client_id=1408901673522430047) sur votre serveur.
+2. Dans un salon du serveur, lancez `/ast`.
+3. Un administrateur ou un membre ayant **Gérer le serveur** ouvre **Administration AST → Configurer une room**.
+4. Saisissez l’URL exacte `https://hote.example/room/<id>`, choisissez le thread, les notifications et la fréquence minimale, puis confirmez.
+5. Dans le thread créé, chaque joueur utilise **Mon espace → Mes slots** pour associer son ou ses slots.
+
+Plusieurs personnes peuvent associer le même slot, par exemple pour un jeu multi-joueur. Lorsqu’un objet arrive, AST mentionne toutes les personnes concernées selon leurs filtres et exclusions personnels.
+
+### Deux modes d’exécution
+
+| Mode | Usage | Fonctionnalités |
+|---|---|---|
+| **Normal** | Bot public ou instance de suivi multi-serveurs | Rooms, objets, hints, récaps, exclusions, portails, polling et administration |
+| **Archipelago** | Instance privée, normalement dédiée à un seul Discord | Tout le mode Normal, plus YAML, APWorld, génération et sauvegardes |
+
+Le mode Normal suffit pour suivre une room hébergée sur un WebHost Archipelago. AST lit les API Web publiques ; il ne se connecte pas au protocole de jeu Archipelago.
+
+### Où aller ensuite ?
+
+- [[Installation]] : bot public, instance personnelle, Windows, Linux et Discord Developer Portal.
+- [[Configuration]] : toutes les variables `.env`, reverse proxy et limite d’upload.
+- [[Centre de commandes AST|AST-command-center]] : arborescence complète de `/ast`.
+- [[Suivi des rooms|Room-tracking]] : création, polling adaptatif, notifications et cycle de vie 7/14 jours.
+- [[Portail Web|Web-portal]] : liens privés, permissions et révocation.
+- [[Mode Archipelago|Archipelago-mode]] : fichiers YAML/APWorld et génération.
+- [[Administration et sécurité|Administration-and-security]] : rôles AST, propriétaire d’instance et modèle de sécurité.
+- [[Données et migrations|Data-and-migrations]] : SQLite, sauvegardes et ancienne migration de chiffrement.
+- [[Dépannage|Troubleshooting]] : erreurs fréquentes, dont `413 Request Entity Too Large`.
