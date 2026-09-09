@@ -2,7 +2,7 @@
 <summary>🇬🇧 English</summary>
 # Archipelago Sphere Tracker – Privacy Policy (EN)
 
-_Last updated: 2025-11-20_
+_Last updated: 2026-09-07_
 
 This Privacy Policy explains how **Archipelago Sphere Tracker** (the “Service”) collects, uses, and stores information when you interact with the Discord bot, related tools, and documentation.
 
@@ -53,6 +53,13 @@ When you or your Discord server use the Service, we may process the following ca
    - Timestamps of interactions
    - Error messages and stack traces
    - Basic runtime information required to diagnose issues and prevent abuse
+
+5. **Persistent bot data and uploaded files**
+   - Discord-to-slot associations, mention preferences and personal exclusions
+   - Received items, hints, game status, recaps and room polling state
+   - Delegated AST manager assignments and security audit events
+   - Portal-token hashes and expiration dates (the clear portal token is not stored)
+   - Room-related YAML, spoiler, generated archives, and APWorld files where those features are used
 
 The Service **does not intentionally collect** real names, postal addresses, payment information, or other special categories of personal data. Any such data that you voluntarily share in Discord messages is your responsibility.
 
@@ -113,11 +120,15 @@ We do not sell or rent your data to third parties.
 
 ## 6. Data Retention
 
-1. **Runtime data** (in‑memory state required for the bot to function during your game) is kept only as long as necessary for ongoing sessions or features.
-2. **Logs and technical data** are generally kept for a limited period that is reasonably necessary for debugging and ensuring stability, after which they may be deleted or overwritten.
-3. We may delete some or all stored data at any time in the course of maintenance, without prior notice.
+1. **Ephemeral Discord interface sessions** are stored in memory and expire after 15 minutes of inactivity.
+2. **Tracked-room data** remains in the local SQLite database while the room is configured. For tracked Discord threads, AST warns after 7 days without a newly received item and automatically removes that room's AST data and local files after 14 days. A room manager or the instance owner may also remove it earlier.
+3. **Portal tokens** issued by current versions expire after the configured `PORTAL_TOKEN_LIFETIME_DAYS` period (30 days by default) and may be rotated or revoked at any time.
+4. **Security audit events** are retained according to `AUDIT_RETENTION_DAYS` (90 days by default).
+5. **Interrupted upload quarantine files** are removed according to `UPLOAD_QUARANTINE_RETENTION_MINUTES` (60 minutes by default). Active room spoilers, YAML files, and generated downloads have no separate fixed expiry and are removed with the room. Global custom worlds require manual removal.
+6. **Console or infrastructure logs** may be retained by the instance operator or hosting provider for a limited period needed for debugging, security, and stability.
+7. We may delete some or all stored data at any time in the course of maintenance, without prior notice.
 
-Because the project is hobby‑run, specific retention periods may vary. We aim not to keep unnecessary data longer than needed.
+Configuration values may differ between self-hosted instances. We aim not to keep unnecessary data longer than needed.
 
 ---
 
@@ -173,6 +184,8 @@ These services have their own terms and privacy policies. We are not responsible
 
 We implement reasonable technical and organizational measures to protect data against accidental or unlawful destruction, loss, alteration, or unauthorized access. However, no system is completely secure, and we cannot guarantee absolute security.
 
+Portal tokens are randomly generated, stored only as SHA-256 hashes, and revalidated against current Discord access. Sensitive actions are authorized server-side and audited without their command arguments. Room IDs, tracker IDs, and patch links are intentionally stored in plaintext in the local SQLite database; instance operators are responsible for restricting access to that database and its backups. The Discord bot token remains an environment secret and is not copied into SQLite.
+
 As a user, you should also avoid sharing unnecessary personal information via bot commands or in public channels.
 
 ---
@@ -196,12 +209,12 @@ If you have any questions, requests, or concerns about this Privacy Policy or ou
 </details>
 
 <details>
-<summary>🇫🇷 Français</summary
+<summary>🇫🇷 Français</summary>
 
 
 # Archipelago Sphere Tracker – Politique de confidentialité (FR)
 
-_Dernière mise à jour : 20/11/2025_
+_Dernière mise à jour : 07/09/2026_
 
 La présente Politique de confidentialité explique comment **Archipelago Sphere Tracker** (le « Service ») collecte, utilise et conserve les informations lorsque vous interagissez avec le bot Discord, les outils associés et la documentation.
 
@@ -251,6 +264,13 @@ Lorsque vous ou votre serveur Discord utilisez le Service, nous pouvons traiter 
    - Horodatage des interactions
    - Messages d’erreur et traces techniques
    - Informations de fonctionnement nécessaires au diagnostic des problèmes et à la prévention des abus
+
+5. **Données persistantes et fichiers téléversés**
+   - Associations Discord ↔ slots, préférences de mention et exclusions personnelles
+   - Objets reçus, hints, statuts de jeu, récaps et état de polling des rooms
+   - Attributions de responsables AST délégués et événements d’audit de sécurité
+   - Hashes et dates d’expiration des tokens de portail (le token en clair n’est pas stocké)
+   - YAML, spoilers, archives générées et APWorld liés aux rooms lorsque ces fonctions sont utilisées
 
 Le Service **ne collecte pas intentionnellement** de nom réel, adresse postale, information de paiement ou autres catégories particulières de données personnelles. Toute information de ce type partagée volontairement dans des messages Discord relève de votre responsabilité.
 
@@ -311,11 +331,15 @@ Nous ne vendons ni ne louons vos données à des tiers.
 
 ## 6. Durée de conservation
 
-1. **Données de fonctionnement** (état en mémoire nécessaire au fonctionnement du bot durant la partie) : conservées uniquement pendant la durée nécessaire aux sessions ou fonctionnalités en cours.
-2. **Journaux et données techniques** : généralement conservés pour une période limitée, raisonnablement nécessaire au débogage et à la stabilité, puis supprimés ou écrasés.
-3. Nous pouvons supprimer tout ou partie des données stockées à tout moment dans le cadre de la maintenance, sans préavis.
+1. **Sessions éphémères de l’interface Discord** : stockées en mémoire et expirant après 15 minutes d’inactivité.
+2. **Données de room** : conservées dans la base SQLite locale tant que la room est configurée. Pour les threads Discord suivis, AST avertit après 7 jours sans nouvel objet reçu et supprime automatiquement les données et fichiers AST de cette room après 14 jours. Un gestionnaire de room ou le propriétaire d’instance peut aussi les supprimer plus tôt.
+3. **Tokens de portail** : les liens émis par les versions actuelles expirent selon `PORTAL_TOKEN_LIFETIME_DAYS` (30 jours par défaut) et peuvent être renouvelés ou révoqués à tout moment.
+4. **Événements d’audit de sécurité** : conservés selon `AUDIT_RETENTION_DAYS` (90 jours par défaut).
+5. **Fichiers d’upload interrompu en quarantaine** : supprimés selon `UPLOAD_QUARANTINE_RETENTION_MINUTES` (60 minutes par défaut). Les spoilers actifs, YAML et téléchargements générés n’ont pas d’expiration fixe séparée et sont supprimés avec la room. Les custom worlds globaux doivent être retirés manuellement.
+6. **Logs console ou d’infrastructure** : peuvent être conservés par l’exploitant de l’instance ou l’hébergeur pendant une durée limitée nécessaire au diagnostic, à la sécurité et à la stabilité.
+7. Nous pouvons supprimer tout ou partie des données stockées à tout moment dans le cadre de la maintenance, sans préavis.
 
-Étant donné le caractère hobby du projet, les durées précises de conservation peuvent varier. Nous visons à ne pas conserver de données inutiles plus longtemps que nécessaire.
+Les valeurs de configuration peuvent différer entre les instances auto-hébergées. Nous visons à ne pas conserver de données inutiles plus longtemps que nécessaire.
 
 ---
 
@@ -370,6 +394,8 @@ Ces services disposent de leurs propres conditions et politiques de confidential
 ## 11. Sécurité
 
 Nous mettons en œuvre des mesures techniques et organisationnelles raisonnables pour protéger les données contre la destruction, la perte, l’altération ou l’accès non autorisé, accidentels ou illicites. Toutefois, aucun système n’est totalement sécurisé et nous ne pouvons garantir une sécurité absolue.
+
+Les tokens de portail sont générés aléatoirement, conservés uniquement sous forme de hash SHA-256 et revérifiés avec les accès Discord actuels. Les actions sensibles sont autorisées côté serveur et auditées sans leurs arguments. Les identifiants de room, de tracker et les liens de patch sont volontairement stockés en clair dans la base SQLite locale ; l’exploitant de l’instance doit limiter l’accès à cette base et à ses sauvegardes. Le token du bot Discord reste un secret d’environnement et n’est pas copié dans SQLite.
 
 En tant qu’utilisateur, vous devez également éviter de partager des informations personnelles inutiles via les commandes du bot ou dans des salons publics.
 
