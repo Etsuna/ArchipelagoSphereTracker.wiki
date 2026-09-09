@@ -2,7 +2,7 @@
 <summary>🇬🇧 English</summary>
 # Archipelago Sphere Tracker – Terms of Service (EN)
 
-_Last updated: 2025-11-20_
+_Last updated: 2026-09-07_
 
 These Terms of Service (“Terms”) govern your access to and use of the **Archipelago Sphere Tracker** project, including its Discord bot, any related web services, and associated documentation (collectively, the “Service”).
 
@@ -65,6 +65,7 @@ Server owners and moderators are responsible for how the Service is used in thei
    - Discord user IDs, usernames, server IDs, channel IDs.
    - Messages or command content used to interact with the bot.
    - Archipelago-related data such as room IDs, tracker states, or game metadata needed for the Service to function.
+   - Discord-to-slot associations, preferences, exclusions, recaps, portal-token hashes, uploaded room files, and security audit events.
    - Technical logs and error reports.
 2. Data is used strictly for:
    - Providing the Service’s core features.
@@ -72,6 +73,8 @@ Server owners and moderators are responsible for how the Service is used in thei
 3. The Service does **not** intentionally collect sensitive personal information such as real names, addresses, or payment details. Any such data voluntarily shared via Discord messages is the responsibility of the user.
 4. Data retention:
    - Logs and technical data may be retained for a limited period for debugging and maintenance.
+   - Configured room data may remain in the local SQLite database until removed by a manager, by the instance owner, or by AST's inactive-thread lifecycle.
+   - Portal links expire, rotate, or can be revoked; their clear tokens are not stored in SQLite.
    - The Owner may delete stored data at any time, without prior notice.
 5. Third-party services (Discord, Archipelago, GitHub, etc.) have their own privacy policies which also apply to your use of the Service.
 
@@ -181,7 +184,7 @@ For questions, issues, or requests related to the Service or these Terms, you ma
 
 # Archipelago Sphere Tracker – Conditions d’utilisation (FR)
 
-_Dernière mise à jour : 2025-11-20_
+_Dernière mise à jour : 07/09/2026_
 
 Les présentes Conditions d’utilisation (« Conditions ») régissent votre accès et votre utilisation du projet **Archipelago Sphere Tracker**, incluant son bot Discord, ses services web associés et toute documentation (collectivement, le « Service »).
 
@@ -244,6 +247,7 @@ Les propriétaires et modérateurs de serveurs sont responsables de la manière 
    - Identifiants d’utilisateurs Discord, pseudonymes, identifiants de serveurs et de salons.
    - Contenu de messages ou de commandes utilisés pour interagir avec le bot.
    - Données liées à Archipelago telles que identifiants de salon, états de trackers ou métadonnées de partie nécessaires au fonctionnement du Service.
+   - Associations Discord ↔ slots, préférences, exclusions, récaps, hashes de tokens de portail, fichiers de room téléversés et événements d’audit de sécurité.
    - Journaux techniques et rapports d’erreurs.
 2. Les données sont utilisées uniquement pour :
    - Fournir les fonctionnalités principales du Service.
@@ -251,6 +255,8 @@ Les propriétaires et modérateurs de serveurs sont responsables de la manière 
 3. Le Service ne collecte pas intentionnellement de données personnelles sensibles telles que nom réel, adresse ou informations de paiement. Toute information de ce type communiquée volontairement dans des messages Discord relève de la responsabilité de l’utilisateur.
 4. Conservation des données :
    - Les journaux et données techniques peuvent être conservés pendant une durée limitée pour le débogage et la maintenance.
+   - Les données d’une room configurée peuvent rester dans la base SQLite locale jusqu’à leur suppression par un gestionnaire, par le propriétaire de l’instance ou par le cycle d’inactivité des threads d’AST.
+   - Les liens de portail expirent, sont remplacés ou peuvent être révoqués ; leurs tokens en clair ne sont pas stockés dans SQLite.
    - Le Propriétaire peut supprimer à tout moment les données stockées, sans préavis.
 5. Les services tiers (Discord, Archipelago, GitHub, etc.) appliquent leurs propres politiques de confidentialité, qui s’ajoutent aux présentes Conditions.
 
@@ -353,3 +359,4 @@ Pour toute question, problème ou demande liée au Service ou aux présentes Con
 - Discord: [AST](https://discord.gg/PJfWRKVyEW)
 
 </details>
+
