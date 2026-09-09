@@ -1,6 +1,6 @@
 <details open>
 <summary>🇬🇧 English</summary>
-# Archipelago Sphere Tracker – Terms of Service (EN)
+## Archipelago Sphere Tracker – Terms of Service (EN)
 
 _Last updated: 2026-09-07_
 
