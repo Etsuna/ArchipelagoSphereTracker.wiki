@@ -8,8 +8,6 @@ These Terms of Service (“Terms”) govern your access to and use of the **Arch
 
 By using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.
 
-> This document is a template and does not constitute legal advice. You should adapt it to your situation and, if possible, have it reviewed by a legal professional.
-
 ---
 
 ## 1. Definitions
@@ -189,8 +187,6 @@ _Dernière mise à jour : 07/09/2026_
 Les présentes Conditions d’utilisation (« Conditions ») régissent votre accès et votre utilisation du projet **Archipelago Sphere Tracker**, incluant son bot Discord, ses services web associés et toute documentation (collectivement, le « Service »).
 
 En utilisant le Service, vous acceptez d’être lié par ces Conditions. Si vous n’êtes pas d’accord, n’utilisez pas le Service.
-
-> Ce document est un modèle et ne constitue pas un conseil juridique. Vous devez l’adapter à votre situation et, si possible, le faire relire par un professionnel du droit.
 
 ---
 
