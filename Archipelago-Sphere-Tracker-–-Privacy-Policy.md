@@ -11,8 +11,6 @@ https://github.com/Etsuna/ArchipelagoSphereTracker
 
 By using the Service, you agree to the practices described in this Privacy Policy. If you do not agree, you should stop using the Service and remove the bot from your Discord server.
 
-> This document is a template and does not constitute legal advice. You should adapt it to your situation and, if possible, have it reviewed by a legal professional.
-
 ---
 
 ## 1. Data Controller
