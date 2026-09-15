@@ -36,11 +36,12 @@ flowchart TD
     B -->|"YAML"| C["/ast file:players.yaml"]
     B -->|"APWorld"| D["/ast file:world.apworld"]
     B -->|"YAML ZIP"| E["/ast file:players.zip"]
-    C --> F["AST Administration → YAML"]
-    D --> G["AST Administration → APWorld"]
-    F --> H["List · back up · templates"]
+    C --> F["Archipelago tools → YAML"]
+    D --> G["Archipelago tools → APWorld"]
+    F --> H["List · back up · delete · clean"]
     G --> I["List · back up"]
-    C --> J["AST Administration → Generation"]
+    A --> T["Archipelago tools → Templates"]
+    C --> J["Archipelago tools → Generation"]
     E --> K["Generate directly from ZIP"]
     J --> L["Test"]
     L -->|"OK"| M["Generate"]
@@ -50,7 +51,7 @@ flowchart TD
 
 ### Importing files
 
-Discord buttons cannot request an attachment. Uploads therefore use the single command with its optional file argument:
+Discord buttons cannot request an attachment. Files can be uploaded through `/ast` with its optional file argument:
 
 ```text
 /ast file:<players.yaml>
@@ -58,7 +59,9 @@ Discord buttons cannot request an attachment. Uploads therefore use the single c
 /ast file:<world.apworld>
 ```
 
-YAML and APWorld management then appears under **AST Administration**. Generation from YAML files is under **AST Administration → Generation**. A YAML ZIP starts its generation workflow directly after validation.
+YAML, APWorld, Generation, and Templates each have their own section under **Archipelago tools** on the `/ast` home screen. A YAML ZIP starts its generation workflow directly after validation.
+
+The restored direct alternatives are `/send-yaml`, `/generate-with-zip`, and `/send-apworld`. The other direct administration commands are listed under [[Slash commands and AST|Legacy-command-migration]].
 
 ### File validation and quarantine
 
@@ -76,7 +79,7 @@ Custom worlds are global assets of the Archipelago installation. Deleting a trac
 
 ### Permissions
 
-Guild managers can manage YAML files and generation. APWorld imports and backups require the Archipelago asset-management permission. The instance owner retains access to all instance administration features. See [[Administration and security|Administration-and-security]].
+Every guild member may use YAML, APWorld, Generation, and Templates by default. A Discord guild owner, administrator, member with **Manage Server**, or the instance owner can explicitly restrict a member under **AST Administration → Archipelago access restrictions**. The restriction applies to `/ast`, direct slash commands, and Archipelago Web-portal operations. The instance owner always retains access. See [[Administration and security|Administration-and-security]].
 
 ---
 
@@ -114,11 +117,12 @@ flowchart TD
     B -->|"YAML"| C["/ast file:players.yaml"]
     B -->|"APWorld"| D["/ast file:world.apworld"]
     B -->|"ZIP de YAML"| E["/ast file:players.zip"]
-    C --> F["Administration AST → YAML"]
-    D --> G["Administration AST → APWorld"]
-    F --> H["Lister · sauvegarder · modèles"]
+    C --> F["Outils Archipelago → YAML"]
+    D --> G["Outils Archipelago → APWorld"]
+    F --> H["Lister · sauvegarder · supprimer · nettoyer"]
     G --> I["Lister · sauvegarder"]
-    C --> J["Administration AST → Génération"]
+    A --> T["Outils Archipelago → Modèles"]
+    C --> J["Outils Archipelago → Génération"]
     E --> K["Génération directe depuis le ZIP"]
     J --> L["Tester"]
     L -->|"OK"| M["Générer"]
@@ -128,7 +132,7 @@ flowchart TD
 
 ### Importer les fichiers
 
-Les boutons Discord ne peuvent pas demander de pièce jointe. Les uploads utilisent donc la commande unique avec son argument de fichier facultatif :
+Les boutons Discord ne peuvent pas demander de pièce jointe. Les fichiers peuvent être envoyés avec `/ast` et son argument facultatif :
 
 ```text
 /ast file:<players.yaml>
@@ -136,7 +140,9 @@ Les boutons Discord ne peuvent pas demander de pièce jointe. Les uploads utilis
 /ast file:<world.apworld>
 ```
 
-La gestion des YAML et APWorld apparaît ensuite dans **Administration AST**. La génération depuis les YAML se trouve dans **Administration AST → Génération**. Un ZIP de YAML lance directement son workflow de génération après validation.
+YAML, APWorld, Génération et Modèles possèdent désormais chacun leur propre rubrique sous **Outils Archipelago**, depuis l’accueil de `/ast`. Un ZIP de YAML lance directement son workflow de génération après validation.
+
+Les alternatives directes restaurées sont `/send-yaml`, `/generate-with-zip` et `/send-apworld`. Les autres commandes directes d’administration sont listées dans [[Commandes slash et AST|Legacy-command-migration]].
 
 ### Validation et quarantaine des fichiers
 
@@ -154,4 +160,4 @@ Les custom worlds sont des assets globaux de l’installation Archipelago. La su
 
 ### Permissions
 
-Les gestionnaires du serveur peuvent gérer les YAML et la génération. Les imports et sauvegardes APWorld demandent la permission de gestion des assets Archipelago. Le propriétaire de l’instance conserve l’accès à toutes les fonctions d’administration de l’instance. Voir [[Administration et sécurité|Administration-and-security]].
+Tous les membres du serveur peuvent utiliser YAML, APWorld, Génération et Modèles par défaut. Le propriétaire Discord, un administrateur, un membre ayant **Gérer le serveur** ou l’Owner de l’instance peut interdire explicitement un membre depuis **Administration AST → Restrictions d’accès Archipelago**. Cette interdiction s’applique à `/ast`, aux slash commands directes et aux opérations Archipelago du portail Web. L’Owner de l’instance conserve toujours son accès. Voir [[Administration et sécurité|Administration-and-security]].
