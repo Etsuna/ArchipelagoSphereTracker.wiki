@@ -24,6 +24,8 @@ flowchart LR
 | **Room** | `RoomManager` | Health, sync, pause/resume, polling, notifications, progress, patches, spoiler, and deletion |
 | **Administration** | `GuildManager` | Guild rooms, global health, YAML/generation/APWorld depending on mode, audit, and links |
 
+Archipelago operations in the administration portal also honor the guild's Archipelago deny list. A restricted administrator keeps the non-Archipelago administration features but cannot use YAML, APWorld, Generation, or Templates.
+
 Issue links from the **My portal**, **Room portal**, or **AST Administration → Portal** buttons. Never build the URL manually.
 
 ### How private links work
@@ -104,6 +106,8 @@ flowchart LR
 | **Personnel** | Membre ayant accès à la room | Slots personnels, objets, hints, récaps, patchs autorisés, exclusions, spoiler partagé |
 | **Room** | `RoomManager` | Santé, sync, pause/reprise, polling, notifications, progression, patchs, spoiler et suppression |
 | **Administration** | `GuildManager` | Rooms du serveur, santé globale, YAML/génération/APWorld selon le mode, audit et liens |
+
+Les opérations Archipelago du portail d’administration respectent également la liste d’interdiction du serveur. Un administrateur interdit conserve les fonctions d’administration non liées à Archipelago, mais ne peut plus utiliser YAML, APWorld, Génération ou Modèles.
 
 Créez les liens depuis les boutons **Mon portail**, **Portail de room** ou **Administration AST → Portail**. Ne construisez jamais l’URL à la main.
 
