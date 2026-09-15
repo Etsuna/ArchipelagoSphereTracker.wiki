@@ -102,6 +102,28 @@ ENABLE_WEB_PORTAL=false
 
 The bot continues tracking rooms and `/ast` remains available, but no portal link can be issued.
 
+### Prometheus telemetry
+
+Set `EXPORT_METRICS=true` and choose `METRICS_PORT` to expose the endpoint. In addition to room and scheduler health, AST exports:
+
+- command/action usage by bounded `surface` and `command` labels;
+- option usage, retaining only booleans, fixed choices, and allowlisted file extensions;
+- slash-command outcomes and processing duration;
+- tracked guild, room, and slot totals;
+- polling, event-delivery, portal-token, delegated-manager, and Archipelago-restriction counts;
+- Discord connectivity and metrics-collector health;
+- Web-portal HTTP request volume, status, and duration through route-template labels.
+
+Free-form values are never used as labels. AST does not export aliases, URLs, searches, channel names, user IDs, or filenames through the new command metrics.
+
+```promql
+sum by (surface, command) (increase(ast_command_invocations_total[30d]))
+```
+
+```promql
+sum by (surface, command, option, selection) (increase(ast_command_options_total[30d]))
+```
+
 ---
 
 ## Français
@@ -203,3 +225,25 @@ ENABLE_WEB_PORTAL=false
 ```
 
 Le bot continue de suivre les rooms et `/ast` reste disponible, mais aucun lien de portail ne peut être créé.
+
+### Télémétrie Prometheus
+
+Définissez `EXPORT_METRICS=true` et choisissez `METRICS_PORT` pour exposer l’endpoint. En plus de la santé des rooms et du scheduler, AST exporte :
+
+- l’utilisation des commandes/actions avec les labels bornés `surface` et `command` ;
+- l’utilisation des options, en conservant uniquement les booléens, choix fixes et extensions autorisées ;
+- les résultats et la durée de traitement des slash commands ;
+- le nombre de serveurs, rooms et slots suivis ;
+- les états du polling, des livraisons d’événements, des tokens de portail, des responsables délégués et des restrictions Archipelago ;
+- la connexion Discord et la santé du collecteur de métriques ;
+- le volume, le statut et la durée des requêtes HTTP du portail, avec des labels fondés sur les modèles de routes.
+
+Les valeurs libres ne servent jamais de labels. Les nouvelles métriques de commandes n’exportent ni alias, ni URL, ni recherche, ni nom de salon, ni ID utilisateur, ni nom de fichier.
+
+```promql
+sum by (surface, command) (increase(ast_command_invocations_total[30d]))
+```
+
+```promql
+sum by (surface, command, option, selection) (increase(ast_command_options_total[30d]))
+```
