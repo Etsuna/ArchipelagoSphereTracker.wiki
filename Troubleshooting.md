@@ -4,9 +4,9 @@
 
 ## English
 
-### The old slash commands have disappeared
+### The direct slash commands do not appear
 
-This is expected: AST now registers only `/ast`. The former features are available through its screens. See [[AST command center|AST-command-center]] and [[Migrating from legacy commands|Legacy-command-migration]].
+AST registers `/ast` and the direct commands from `v5.6.7`. Restart the updated bot so its guild-command bulk registration runs, allow a few seconds for Discord propagation, then close and reopen Discord if its command list is cached. Archipelago commands appear only with `--ArchipelagoMode`. See [[AST command center|AST-command-center]] and [[Slash commands and AST|Legacy-command-migration]].
 
 ### `/ast` does not appear
 
@@ -105,7 +105,7 @@ Application-level database encryption and its recovery commands have been remove
 
 ### YAML, APWorld, or generation features are missing
 
-These features exist only in `--ArchipelagoMode` and require the corresponding administration permissions. In Normal mode, `/ast file:` accepts only `.txt`/`.json` spoilers in a tracked room.
+These features exist only in `--ArchipelagoMode`. If **Archipelago tools** is missing while that mode is active, a server administrator may have restricted your account under **AST Administration → Archipelago access restrictions**. In Normal mode, `/ast file:` accepts only `.txt`/`.json` spoilers in a tracked room.
 
 ### Getting help
 
@@ -115,9 +115,9 @@ Open a [GitHub issue](https://github.com/Etsuna/ArchipelagoSphereTracker/issues)
 
 ## Français
 
-### Les anciennes commandes slash ont disparu
+### Les commandes slash directes n’apparaissent pas
 
-C’est normal : AST n’enregistre plus que `/ast`. Les anciennes fonctions sont accessibles dans ses écrans. Voir [[Centre de commandes AST|AST-command-center]] et [[Migration des anciennes commandes|Legacy-command-migration]].
+AST enregistre `/ast` et les commandes directes de `v5.6.7`. Redémarrez le bot mis à jour afin de lancer l’enregistrement global des commandes du serveur, attendez quelques secondes pour la propagation Discord, puis fermez et rouvrez Discord si sa liste est en cache. Les commandes Archipelago apparaissent uniquement avec `--ArchipelagoMode`. Voir [[Centre de commandes AST|AST-command-center]] et [[Commandes slash et AST|Legacy-command-migration]].
 
 ### `/ast` n’apparaît pas
 
@@ -216,7 +216,7 @@ Le chiffrement applicatif de la base et ses commandes de récupération ont ét�
 
 ### YAML, APWorld ou génération invisibles
 
-Ces fonctions n’existent qu’en `--ArchipelagoMode` et nécessitent les droits d’administration correspondants. En mode Normal, `/ast file:` accepte uniquement les spoilers `.txt`/`.json` dans une room suivie.
+Ces fonctions n’existent qu’en `--ArchipelagoMode`. Si **Outils Archipelago** n’apparaît pas alors que ce mode est actif, un administrateur du serveur a peut-être interdit votre compte depuis **Administration AST → Restrictions d’accès Archipelago**. En mode Normal, `/ast file:` accepte uniquement les spoilers `.txt`/`.json` dans une room suivie.
 
 ### Demander de l’aide
 
