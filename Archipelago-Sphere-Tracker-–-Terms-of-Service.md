@@ -1,6 +1,5 @@
 <details open>
 <summary>🇬🇧 English</summary>
-
 # Archipelago Sphere Tracker – Terms of Service (EN)
 
 _Last updated: 2026-09-07_
@@ -188,6 +187,8 @@ _Dernière mise à jour : 07/09/2026_
 Les présentes Conditions d’utilisation (« Conditions ») régissent votre accès et votre utilisation du projet **Archipelago Sphere Tracker**, incluant son bot Discord, ses services web associés et toute documentation (collectivement, le « Service »).
 
 En utilisant le Service, vous acceptez d’être lié par ces Conditions. Si vous n’êtes pas d’accord, n’utilisez pas le Service.
+
+> Ce document est un modèle et ne constitue pas un conseil juridique. Vous devez l’adapter à votre situation et, si possible, le faire relire par un professionnel du droit.
 
 ---
 
