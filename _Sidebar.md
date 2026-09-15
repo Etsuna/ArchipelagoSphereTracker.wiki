@@ -10,7 +10,7 @@
 - [[🛡️ Administration and security / Administration et sécurité|Administration-and-security]]
 - [[🗄️ Data and migrations / Données et migrations|Data-and-migrations]]
 - [[🧰 Troubleshooting / Dépannage|Troubleshooting]]
-- [[🔀 Legacy command migration / Migration des anciennes commandes|Legacy-command-migration]]
+- [[⌨️ Slash commands and AST / Commandes slash et AST|Legacy-command-migration]]
 - [[🖼️ Diagrams / Diagrammes|Images]]
 
 ### Legal
