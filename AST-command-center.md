@@ -4,7 +4,7 @@
 
 ## English
 
-AST now registers only one public slash command:
+AST provides `/ast` as its centralized interface while also registering the direct slash commands from `v5.6.7`:
 
 ```text
 /ast
@@ -12,27 +12,30 @@ AST now registers only one public slash command:
 
 The interface is personal and ephemeral: other members cannot see your navigation or private results. A session expires after 15 minutes of inactivity and remains bound to the user, guild, and channel in which it was opened.
 
+The direct commands are optional shortcuts to the same features. See [[Slash commands and AST|Legacy-command-migration]] for their names, required context, and permissions.
+
 ```mermaid
 flowchart TD
     A["/ast"] --> C{"Context and permissions"}
     C --> P["👤 My space"]
     C --> R["🌐 The room"]
     C --> M["⚙️ Manage room"]
+    C --> AR["🧰 Archipelago tools"]
     C --> G["🛠️ AST Administration"]
     C --> I["🧭 AST Instance"]
     C --> H["❓ Help"]
     P --> PS["Slots · items · hints · recap · patch · exclusions · spoiler · portal"]
     R --> RS["Progress · information · associations · health"]
     M --> MS["Sync · pause · resume · polling · notifications · deletion"]
-    G --> GS["New room · guild health · AST managers · portal"]
-    G -. "Archipelago mode" .-> GA["YAML · APWorld · generation"]
+    G --> GS["New room · guild health · AST managers · restrictions · portal"]
+    AR -. "Archipelago mode" .-> GA["YAML · APWorld · generation · templates"]
     I --> IS["Every guild and room stored by this instance"]
 ```
 
 ### Context-sensitive home screen
 
-- **Inside a tracked thread**: direct access to My space, The room, and—depending on your permissions—Manage room or AST Administration.
-- **Inside a regular server channel**: a paginated selector for accessible rooms, AST Administration, and help.
+- **Inside a tracked thread**: direct access to My space, The room, Archipelago tools when enabled and allowed, and—depending on your permissions—Manage room or AST Administration.
+- **Inside a regular server channel**: a paginated selector for accessible rooms, Archipelago tools when enabled and allowed, AST Administration, and help.
 - **Inside an untracked thread**: no room is selected; return to a text channel to configure one.
 - **In a direct message**: `/ast` is refused because the guild and permissions cannot be determined.
 
@@ -74,7 +77,18 @@ Restricted to administrators, the Discord guild owner, members with **Manage Ser
 - inspect the health of every room in the guild;
 - issue or revoke the administration portal;
 - grant or revoke AST managers when the user has a real Discord management permission;
-- manage YAML, APWorld, and generation in Archipelago mode.
+- restrict or restore a member's access to Archipelago tools when the user has a real Discord management permission.
+
+### Archipelago tools
+
+Visible in Archipelago mode to every member unless that member has been explicitly restricted:
+
+- **YAML**: list, back up, delete, or clean player files;
+- **APWorld**: list and back up installed APWorlds;
+- **Generation**: test or run a generation and configure progression balancing;
+- **Templates**: browse and download YAML templates independently from YAML management.
+
+The instance owner cannot be restricted. A Discord guild owner, administrator, member with **Manage Server**, or the instance owner can manage the deny list under **AST Administration → Archipelago access restrictions**.
 
 ### AST Instance
 
@@ -91,19 +105,19 @@ Discord cannot ask for an attachment from a button. Use the command option inste
 | Type | Mode | Where to run it | Minimum permission |
 |---|---|---|---|
 | `.txt`, `.json` | Normal and Archipelago | A tracked room thread | Room member |
-| `.yaml` | Archipelago | Target generation channel | Guild manager |
-| `.zip` | Archipelago | Target generation channel | Guild manager |
-| `.apworld` | Archipelago | Administration context | Authorized Archipelago asset manager |
+| `.yaml` | Archipelago | Target generation channel | Member unless restricted |
+| `.zip` | Archipelago | Target generation channel | Member unless restricted |
+| `.apworld` | Archipelago | Target channel | Member unless restricted |
 
 In Archipelago mode, `/ast` also provides the `skip-prog-balancing` option for ZIP generation.
 
-See [[Legacy command migration|Legacy-command-migration]] to locate all 47 former functions.
+See [[Slash commands and AST|Legacy-command-migration]] for the complete direct-command catalog.
 
 ---
 
 ## Français
 
-AST n’enregistre plus qu’une seule commande slash publique :
+AST propose `/ast` comme interface centralisée tout en enregistrant également les commandes slash directes de `v5.6.7` :
 
 ```text
 /ast
@@ -111,27 +125,30 @@ AST n’enregistre plus qu’une seule commande slash publique :
 
 L’interface est personnelle et éphémère : les autres membres ne voient ni votre navigation ni les résultats privés. Une session expire après 15 minutes d’inactivité et reste liée à l’utilisateur, au serveur et au salon où elle a été ouverte.
 
+Les commandes directes sont des raccourcis facultatifs vers les mêmes fonctions. Voir [[Commandes slash et AST|Legacy-command-migration]] pour leurs noms, leur contexte et leurs droits.
+
 ```mermaid
 flowchart TD
     A["/ast"] --> C{"Contexte et permissions"}
     C --> P["👤 Mon espace"]
     C --> R["🌐 La room"]
     C --> M["⚙️ Gérer la room"]
+    C --> AR["🧰 Outils Archipelago"]
     C --> G["🛠️ Administration AST"]
     C --> I["🧭 Instance AST"]
     C --> H["❓ Aide"]
     P --> PS["Slots · objets · hints · récap · patch · exclusions · spoiler · portail"]
     R --> RS["Progression · informations · associations · santé"]
     M --> MS["Sync · pause · reprise · polling · notifications · suppression"]
-    G --> GS["Nouvelle room · santé du serveur · responsables AST · portail"]
-    G -. "mode Archipelago" .-> GA["YAML · APWorld · génération"]
+    G --> GS["Nouvelle room · santé · responsables AST · restrictions · portail"]
+    AR -. "mode Archipelago" .-> GA["YAML · APWorld · génération · modèles"]
     I --> IS["Toutes les guildes et rooms de l’instance"]
 ```
 
 ### Accueil contextuel
 
-- **Dans un thread suivi** : accès direct à Mon espace, La room et, selon vos droits, Gérer la room ou Administration AST.
-- **Dans un salon normal** : sélection paginée des rooms accessibles, Administration AST et aide.
+- **Dans un thread suivi** : accès direct à Mon espace, La room, aux Outils Archipelago lorsqu’ils sont activés et autorisés et, selon vos droits, à Gérer la room ou Administration AST.
+- **Dans un salon normal** : sélection paginée des rooms accessibles, Outils Archipelago lorsqu’ils sont activés et autorisés, Administration AST et aide.
 - **Dans un thread non suivi** : aucune room n’est sélectionnée ; revenez dans un salon texte pour en configurer une.
 - **En message privé** : `/ast` est refusé, car le serveur et les permissions ne peuvent pas être déterminés.
 
@@ -173,7 +190,18 @@ Réservé aux administrateurs, au propriétaire du serveur, aux membres ayant **
 - consulter la santé de toutes les rooms du serveur ;
 - créer/révoquer le portail d’administration ;
 - accorder ou révoquer des responsables AST, si l’utilisateur possède un vrai droit Discord de gestion ;
-- gérer YAML, APWorld et génération en mode Archipelago.
+- interdire ou rétablir l’accès d’un membre aux outils Archipelago, si l’utilisateur possède un vrai droit Discord de gestion.
+
+### Outils Archipelago
+
+Visible en mode Archipelago pour tous les membres, sauf ceux qui ont été explicitement interdits :
+
+- **YAML** : lister, sauvegarder, supprimer ou nettoyer les fichiers joueurs ;
+- **APWorld** : lister et sauvegarder les APWorlds installés ;
+- **Génération** : tester ou lancer une génération et régler le progression balancing ;
+- **Modèles** : parcourir et télécharger les modèles YAML indépendamment de la gestion YAML.
+
+L’Owner de l’instance ne peut pas être interdit. Le propriétaire Discord, un administrateur, un membre ayant **Gérer le serveur** ou l’Owner de l’instance peut gérer la liste depuis **Administration AST → Restrictions d’accès Archipelago**.
 
 ### Instance AST
 
@@ -190,10 +218,10 @@ Discord ne permet pas à un bouton de demander une pièce jointe. Utilisez donc 
 | Type | Mode | Où lancer la commande | Droit minimal |
 |---|---|---|---|
 | `.txt`, `.json` | Normal et Archipelago | Thread d’une room suivie | Membre de la room |
-| `.yaml` | Archipelago | Salon cible de génération | Gestionnaire du serveur |
-| `.zip` | Archipelago | Salon cible de génération | Gestionnaire du serveur |
-| `.apworld` | Archipelago | Contexte d’administration | Gestionnaire autorisé des assets Archipelago |
+| `.yaml` | Archipelago | Salon cible de génération | Membre, sauf interdiction |
+| `.zip` | Archipelago | Salon cible de génération | Membre, sauf interdiction |
+| `.apworld` | Archipelago | Salon cible | Membre, sauf interdiction |
 
 En mode Archipelago, `/ast` ajoute aussi l’option `skip-prog-balancing` pour les générations ZIP.
 
-Voir [[Migration des anciennes commandes|Legacy-command-migration]] pour retrouver les 47 anciennes fonctions.
+Voir [[Commandes slash et AST|Legacy-command-migration]] pour le catalogue complet des commandes directes.
