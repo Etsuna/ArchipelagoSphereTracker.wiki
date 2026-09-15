@@ -14,6 +14,7 @@ flowchart BT
     R --> G["Guild manager"]
     G --> O["Instance owner"]
     M -.-> MA["Personal data · slots · recaps · exclusions"]
+    M -.-> AA["Archipelago tools by default"]
     R -.-> RA["Sync · pause · polling · room deletion"]
     G -.-> GA["Create rooms · global health · AST managers"]
     O -.-> OA["Every stored guild and room"]
@@ -25,6 +26,22 @@ flowchart BT
 | **Room manager** | Thread owner, member with **Manage Threads**, or a higher guild-level role | Configuration and control of that room |
 | **Guild manager** | Discord owner, administrator, member with **Manage Server**, delegated AST manager, or instance owner | Every room in that guild |
 | **Instance owner** | Exact user ID configured in `AST_OWNER_USER_ID` | Inspection, control, and cleanup of every guild/room in `AST.db` |
+
+### Slash-command visibility
+
+`/ast` and the restored `v5.6.7` commands are registered for the guild without a Discord default-member-permission filter. Members with **Use Application Commands** can therefore see them in Discord. Visibility does not grant access: AST resolves the member, channel/thread, delegated role, and instance-owner status before executing a direct command.
+
+`/ast` additionally hides inaccessible sections in its private interface. See [[Slash commands and AST|Legacy-command-migration]] for the command-by-command matrix and the few current differences between direct commands and `/ast`.
+
+### Archipelago deny list
+
+In `--ArchipelagoMode`, YAML, APWorld, Generation, and Templates are available to every guild member by default. Access can be explicitly denied per member and per guild from:
+
+```text
+/ast → AST Administration → Archipelago access restrictions
+```
+
+Only the Discord guild owner, a Discord administrator, a member with **Manage Server**, or the instance owner can change this list. A delegated AST manager cannot change it. The restriction is persisted in SQLite, audited, and enforced for `/ast`, restored direct slash commands, and Archipelago Web-portal actions. The instance owner cannot be restricted.
 
 ### Delegated AST managers
 
@@ -76,6 +93,7 @@ flowchart BT
     R --> G["Gestionnaire du serveur"]
     G --> O["Propriétaire de l’instance"]
     M -.-> MA["Données personnelles · slots · récaps · exclusions"]
+    M -.-> AA["Outils Archipelago par défaut"]
     R -.-> RA["Sync · pause · polling · suppression de room"]
     G -.-> GA["Création de rooms · santé globale · responsables AST"]
     O -.-> OA["Tous les serveurs et toutes les rooms stockés"]
@@ -87,6 +105,22 @@ flowchart BT
 | **Gestionnaire de room** | Propriétaire du thread, membre avec **Gérer les fils**, ou rôle supérieur au niveau serveur | Configuration et contrôle de cette room |
 | **Gestionnaire du serveur** | Propriétaire Discord, administrateur, membre avec **Gérer le serveur**, responsable AST délégué ou propriétaire de l’instance | Toutes les rooms de ce serveur |
 | **Propriétaire de l’instance** | ID utilisateur exact configuré dans `AST_OWNER_USER_ID` | Inspection, contrôle et nettoyage de tous les serveurs/rooms de `AST.db` |
+
+### Visibilité des slash commands
+
+`/ast` et les commandes restaurées de `v5.6.7` sont enregistrés pour le serveur sans filtre Discord de permission par défaut. Les membres ayant **Utiliser les commandes de l’application** peuvent donc les voir dans Discord. La visibilité n’accorde aucun droit : AST vérifie le membre, le salon/thread, le rôle délégué et le statut d’Owner de l’instance avant d’exécuter une commande directe.
+
+`/ast` masque en plus les sections inaccessibles dans son interface privée. Voir [[Commandes slash et AST|Legacy-command-migration]] pour la matrice commande par commande et les quelques différences actuelles entre commandes directes et `/ast`.
+
+### Liste d’interdiction Archipelago
+
+En `--ArchipelagoMode`, YAML, APWorld, Génération et Modèles sont disponibles par défaut pour tous les membres du serveur. L’accès peut être explicitement interdit par membre et par serveur depuis :
+
+```text
+/ast → Administration AST → Restrictions d’accès Archipelago
+```
+
+Seuls le propriétaire Discord, un administrateur Discord, un membre ayant **Gérer le serveur** ou l’Owner de l’instance peuvent modifier cette liste. Un responsable AST délégué ne le peut pas. L’interdiction est persistée dans SQLite, auditée et appliquée à `/ast`, aux slash commands directes restaurées et aux actions Archipelago du portail Web. L’Owner de l’instance ne peut pas être interdit.
 
 ### Responsables AST délégués
 
