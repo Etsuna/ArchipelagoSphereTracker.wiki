@@ -30,22 +30,17 @@ AST can separately install or update the local environment with `--install`. The
 
 ### Recommended workflow
 
-For a group session, use [[Room preparation|Room-preparation]]: `/organize-room` posts the board in the current channel, supports command and Web YAML uploads, and waits for all players to be ready before generation. New preparations use a fixed limit of 200 players and 200 total slots. After cancellation or successful ZIP/link delivery, their data is deleted automatically. Organizers can remind unready players who have uploaded YAML files.
-
-The standalone YAML/generation tools below remain available independently. Their older generation folders are separate from preparation files.
-
 ```mermaid
 flowchart TD
     A[/"Prepare YAML and APWorld files"/] --> B{"File type"}
     B -->|"YAML"| C["/ast file:players.yaml"]
     B -->|"APWorld"| D["/ast file:world.apworld"]
     B -->|"YAML ZIP"| E["/ast file:players.zip"]
-    C --> F["Archipelago tools → YAML"]
-    D --> G["Archipelago tools → APWorld"]
-    F --> H["List · back up · delete · clean"]
+    C --> F["AST Administration → YAML"]
+    D --> G["AST Administration → APWorld"]
+    F --> H["List · back up · templates"]
     G --> I["List · back up"]
-    A --> T["Archipelago tools → Templates"]
-    C --> J["Archipelago tools → Generation"]
+    C --> J["AST Administration → Generation"]
     E --> K["Generate directly from ZIP"]
     J --> L["Test"]
     L -->|"OK"| M["Generate"]
@@ -63,17 +58,17 @@ Discord buttons cannot request an attachment. Files can be uploaded through `/as
 /ast file:<world.apworld>
 ```
 
-YAML, APWorld, Generation, and Templates each have their own section under **Archipelago tools** on the `/ast` home screen. A YAML ZIP starts its generation workflow directly after validation.
+YAML and APWorld management then appears under **AST Administration**. Generation from YAML files is under **AST Administration → Generation**. A YAML ZIP starts its generation workflow directly after validation.
 
 The restored direct alternatives are `/send-yaml`, `/generate-with-zip`, and `/send-apworld`. The other direct administration commands are listed under [[Slash commands and AST|Legacy-command-migration]].
 
 ### File validation and quarantine
 
-Standalone file uploads use `extern/upload-quarantine/` and are not installed before validation succeeds. AST checks the extension, file signature and structure, normalizes archive paths, and rejects traversal or symbolic-link entries. Preparation YAML files instead use their dedicated database and validation directories, with the limits documented under [[Room preparation|Room-preparation]].
+Uploads are first written to `extern/upload-quarantine/` and are not installed before validation succeeds. AST checks the extension, file signature and structure, normalizes archive paths, and rejects traversal or symbolic-link entries.
 
-A YAML ZIP archive may contain at most 500 entries. An APWorld may contain up to 5,000 entries. Both archive types are limited to 256 MiB of uncompressed data. The normal `WEB_MAX_UPLOAD_BYTES` and Discord attachment limits still apply before these archive checks.
+A ZIP archive may contain at most 500 entries and 256 MiB of uncompressed data. The normal `WEB_MAX_UPLOAD_BYTES` and Discord attachment limits still apply before these archive checks.
 
-Standalone protected downloads are placed under `extern/portal-downloads/` and require a valid private portal token. Preparation generation first sends the ZIP to Discord; its fallback download link uses a separate temporary archive valid for 24 hours, independently of the deleted preparation.
+Protected downloads are placed under `extern/portal-downloads/` and require a valid private token.
 
 ### APWorld trust warning
 
@@ -83,7 +78,7 @@ Custom worlds are global assets of the Archipelago installation. Deleting a trac
 
 ### Permissions
 
-Every guild member may use YAML, APWorld, Generation, and Templates by default. A Discord guild owner, administrator, member with **Manage Server**, or the instance owner can explicitly restrict a member under **AST Administration → Archipelago access restrictions**. The restriction applies to `/ast`, direct slash commands, and Archipelago Web-portal operations. The instance owner always retains access. See [[Administration and security|Administration-and-security]].
+Guild managers can manage YAML files and generation. APWorld imports and backups require the Archipelago asset-management permission. The instance owner retains access to all instance administration features. See [[Administration and security|Administration-and-security]].
 
 ---
 
@@ -115,22 +110,17 @@ AST peut installer ou mettre à jour séparément l’environnement local avec `
 
 ### Workflow conseillé
 
-Pour une session de groupe, utilisez [[Préparation des rooms|Room-preparation]] : `/organize-room` publie le tableau dans le salon courant, accepte les YAML par commande ou page Web, puis attend que tous les joueurs soient prêts pour générer. Les nouvelles préparations sont limitées à 200 joueurs et 200 slots au total. Après annulation ou transmission réussie du ZIP/lien, leurs données sont supprimées automatiquement. L’organisateur peut relancer les inscrits ayant un YAML mais pas prêts.
-
-Les outils YAML/génération autonomes ci-dessous restent disponibles indépendamment. Leurs anciens dossiers de génération sont distincts des fichiers de préparation.
-
 ```mermaid
 flowchart TD
     A[/"Préparer les YAML et APWorld"/] --> B{"Type de fichier"}
     B -->|"YAML"| C["/ast file:players.yaml"]
     B -->|"APWorld"| D["/ast file:world.apworld"]
     B -->|"ZIP de YAML"| E["/ast file:players.zip"]
-    C --> F["Outils Archipelago → YAML"]
-    D --> G["Outils Archipelago → APWorld"]
-    F --> H["Lister · sauvegarder · supprimer · nettoyer"]
+    C --> F["Administration AST → YAML"]
+    D --> G["Administration AST → APWorld"]
+    F --> H["Lister · sauvegarder · modèles"]
     G --> I["Lister · sauvegarder"]
-    A --> T["Outils Archipelago → Modèles"]
-    C --> J["Outils Archipelago → Génération"]
+    C --> J["Administration AST → Génération"]
     E --> K["Génération directe depuis le ZIP"]
     J --> L["Tester"]
     L -->|"OK"| M["Générer"]
@@ -148,17 +138,17 @@ Les boutons Discord ne peuvent pas demander de pièce jointe. Les fichiers peuve
 /ast file:<world.apworld>
 ```
 
-YAML, APWorld, Génération et Modèles possèdent désormais chacun leur propre rubrique sous **Outils Archipelago**, depuis l’accueil de `/ast`. Un ZIP de YAML lance directement son workflow de génération après validation.
+La gestion des YAML et APWorld apparaît ensuite dans **Administration AST**. La génération depuis les YAML se trouve dans **Administration AST → Génération**. Un ZIP de YAML lance directement son workflow de génération après validation.
 
 Les alternatives directes restaurées sont `/send-yaml`, `/generate-with-zip` et `/send-apworld`. Les autres commandes directes d’administration sont listées dans [[Commandes slash et AST|Legacy-command-migration]].
 
 ### Validation et quarantaine des fichiers
 
-Les uploads autonomes utilisent `extern/upload-quarantine/` et ne sont pas installés avant la réussite de la validation. AST vérifie l’extension, la signature et la structure du fichier, normalise les chemins d’archive et refuse les entrées de traversée ou les liens symboliques. Les YAML de préparation utilisent leur base et leurs répertoires de validation dédiés, selon les limites décrites dans [[Préparation des rooms|Room-preparation]].
+Les uploads sont d’abord écrits dans `extern/upload-quarantine/` et ne sont pas installés avant la réussite de la validation. AST vérifie l’extension, la signature et la structure du fichier, normalise les chemins d’archive et refuse les entrées de traversée ou les liens symboliques.
 
-Une archive ZIP de YAML peut contenir au maximum 500 entrées. Un APWorld peut en contenir jusqu’à 5 000. Les deux types d’archives sont limités à 256 Mio de données décompressées. Les limites habituelles `WEB_MAX_UPLOAD_BYTES` et de pièce jointe Discord s’appliquent toujours avant ces contrôles d’archive.
+Une archive ZIP peut contenir au maximum 500 entrées et 256 Mio de données décompressées. Les limites habituelles `WEB_MAX_UPLOAD_BYTES` et de pièce jointe Discord s’appliquent toujours avant ces contrôles d’archive.
 
-Les téléchargements protégés autonomes sont placés sous `extern/portal-downloads/` et exigent un token de portail privé valide. La génération de préparation envoie d’abord le ZIP sur Discord ; son lien de secours utilise une archive temporaire distincte valable 24 heures, indépendamment de la préparation supprimée.
+Les téléchargements protégés sont placés sous `extern/portal-downloads/` et exigent un token privé valide.
 
 ### Avertissement de confiance APWorld
 
@@ -168,4 +158,4 @@ Les custom worlds sont des assets globaux de l’installation Archipelago. La su
 
 ### Permissions
 
-Tous les membres du serveur peuvent utiliser YAML, APWorld, Génération et Modèles par défaut. Le propriétaire Discord, un administrateur, un membre ayant **Gérer le serveur** ou l’Owner de l’instance peut interdire explicitement un membre depuis **Administration AST → Restrictions d’accès Archipelago**. Cette interdiction s’applique à `/ast`, aux slash commands directes et aux opérations Archipelago du portail Web. L’Owner de l’instance conserve toujours son accès. Voir [[Administration et sécurité|Administration-and-security]].
+Les gestionnaires du serveur peuvent gérer les YAML et la génération. Les imports et sauvegardes APWorld demandent la permission de gestion des assets Archipelago. Le propriétaire de l’instance conserve l’accès à toutes les fonctions d’administration de l’instance. Voir [[Administration et sécurité|Administration-and-security]].
