@@ -29,7 +29,7 @@ Archipelago operations in the administration portal also honor the guild's Archi
 
 Issue links from the **My portal**, **Room portal**, or **AST Administration → Portal** buttons. Never build the URL manually.
 
-Open the **Preparation portal** button on an `/organize-room` message, or from `/ast` in that channel. It uses the same registered players and files as `/send-yaml` and `/organize-room` uploads. New preparations have no capacity field: they use 200 players and 200 total slots. See [[Room preparation|Room-preparation]].
+Open the **Preparation portal** button on a preparation message, or from `/ast` in that channel. It uses the same registered players and files as `/ast file:` uploads. New preparations have no capacity field: they use 200 players and 200 total slots. See [[Room preparation|Room-preparation]].
 
 Its YAML selector accepts several files at once or a ZIP of YAML files. Each accepted file has its own validation result. Filename, structure or quota errors reject the batch before any replacement is saved; the existing readiness is preserved on rejection.
 
@@ -121,7 +121,7 @@ Les opérations Archipelago du portail d’administration respectent également 
 
 Créez les liens depuis les boutons **Mon portail**, **Portail de room** ou **Administration AST → Portail**. Ne construisez jamais l’URL à la main.
 
-Ouvrez le bouton **Portail de préparation** du message `/organize-room`, ou celui de `/ast` dans ce salon. Il utilise les mêmes inscrits et fichiers que les envois par `/send-yaml` et `/organize-room`. Les nouvelles préparations n’ont pas de champ de capacité : elles utilisent 200 joueurs et 200 slots au total. Voir [[Préparation des rooms|Room-preparation]].
+Ouvrez le bouton **Portail de préparation** du message de préparation, ou celui de `/ast` dans ce salon. Il utilise les mêmes inscrits et fichiers que les envois par `/ast file:`. Les nouvelles préparations n’ont pas de champ de capacité : elles utilisent 200 joueurs et 200 slots au total. Voir [[Préparation des rooms|Room-preparation]].
 
 Le sélecteur de YAML accepte plusieurs fichiers à la fois ou un ZIP de YAML. Chaque fichier accepté possède son propre résultat de validation. Une erreur de nom, structure ou quota refuse le lot avant d’enregistrer les remplacements ; la disponibilité existante est conservée en cas de refus.
 
