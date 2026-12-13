@@ -15,7 +15,7 @@ flowchart LR
     B --> W["Archipelago WebHost public APIs"]
     B --> S[("AST.db · SQLite")]
     B --> T["Discord threads and notifications"]
-    B -. "Archipelago Mode only" .-> A["YAML · APWorld · local generation"]
+    B -. "Archipelago Mode only" .-> A["Archipelago tools: YAML · APWorld · generation · templates"]
 ```
 
 ### Quick start
@@ -23,7 +23,7 @@ flowchart LR
 1. To use the public bot, [invite AST](https://discord.com/oauth2/authorize?client_id=1408901673522430047) to your server.
 2. Run `/ast` in a server channel.
 3. An administrator or member with **Manage Server** opens **AST Administration → Configure room**.
-4. Enter the exact `https://host.example/room/<id>` URL, choose the thread, notifications, and minimum polling frequency, then confirm.
+4. Enter the exact `https://host.example/room/<id>` URL, choose the thread, notifications, and automatic polling (default) or a fixed interval, then confirm.
 5. In the created thread, each player opens **My space → My slots** and associates one or more slots.
 
 Several people may associate the same slot, which is useful for multiplayer games. When an item arrives, AST mentions every relevant user while honoring individual mention filters and exclusions.
@@ -37,6 +37,8 @@ Several people may associate the same slot, which is useful for multiplayer game
 
 Normal mode is enough to track a room hosted on an Archipelago WebHost. AST reads the public Web APIs and does not connect to the Archipelago game protocol.
 
+In Archipelago mode, every member receives the **Archipelago tools** entry by default. Server administrators can explicitly restrict individual members when needed.
+
 ### Where to go next
 
 - [[Installation]]: public bot, self-hosted instance, Windows, Linux, and the Discord Developer Portal.
@@ -46,6 +48,7 @@ Normal mode is enough to track a room hosted on an Archipelago WebHost. AST read
 - [[Room tracking|Room-tracking]]: room creation, adaptive polling, notifications, and the 7/14-day lifecycle.
 - [[Web portal|Web-portal]]: private links, permissions, and revocation.
 - [[Archipelago mode|Archipelago-mode]]: YAML/APWorld files and generation.
+- [[Room preparation|Room-preparation]]: `/organize-room`, player registration, YAML uploads, readiness, reminders, ZIP delivery and automatic cleanup.
 - [[Administration and security|Administration-and-security]]: AST roles, the instance owner, and the security model.
 - [[Data and migrations|Data-and-migrations]]: SQLite, backups, and the former encryption migration.
 - [[Troubleshooting|Troubleshooting]]: common errors, including `413 Request Entity Too Large`.
@@ -65,7 +68,7 @@ flowchart LR
     B --> W["API publiques du WebHost Archipelago"]
     B --> S[("AST.db · SQLite")]
     B --> T["Threads Discord et notifications"]
-    B -. "mode Archipelago uniquement" .-> A["YAML · APWorld · génération locale"]
+    B -. "mode Archipelago uniquement" .-> A["Outils Archipelago : YAML · APWorld · génération · modèles"]
 ```
 
 ### Commencer rapidement
@@ -73,7 +76,7 @@ flowchart LR
 1. Pour utiliser le bot public, [invitez AST](https://discord.com/oauth2/authorize?client_id=1408901673522430047) sur votre serveur.
 2. Dans un salon du serveur, lancez `/ast`.
 3. Un administrateur ou un membre ayant **Gérer le serveur** ouvre **Administration AST → Configurer une room**.
-4. Saisissez l’URL exacte `https://hote.example/room/<id>`, choisissez le thread, les notifications et la fréquence minimale, puis confirmez.
+4. Saisissez l’URL exacte `https://hote.example/room/<id>`, choisissez le thread, les notifications et le polling automatique (par défaut) ou un intervalle fixe, puis confirmez.
 5. Dans le thread créé, chaque joueur utilise **Mon espace → Mes slots** pour associer son ou ses slots.
 
 Plusieurs personnes peuvent associer le même slot, par exemple pour un jeu multi-joueur. Lorsqu’un objet arrive, AST mentionne toutes les personnes concernées selon leurs filtres et exclusions personnels.
@@ -87,6 +90,8 @@ Plusieurs personnes peuvent associer le même slot, par exemple pour un jeu mult
 
 Le mode Normal suffit pour suivre une room hébergée sur un WebHost Archipelago. AST lit les API Web publiques ; il ne se connecte pas au protocole de jeu Archipelago.
 
+En mode Archipelago, tous les membres disposent par défaut de l’entrée **Outils Archipelago**. Les administrateurs du serveur peuvent interdire explicitement certains membres si nécessaire.
+
 ### Où aller ensuite ?
 
 - [[Installation]] : bot public, instance personnelle, Windows, Linux et Discord Developer Portal.
@@ -96,6 +101,7 @@ Le mode Normal suffit pour suivre une room hébergée sur un WebHost Archipelago
 - [[Suivi des rooms|Room-tracking]] : création, polling adaptatif, notifications et cycle de vie 7/14 jours.
 - [[Portail Web|Web-portal]] : liens privés, permissions et révocation.
 - [[Mode Archipelago|Archipelago-mode]] : fichiers YAML/APWorld et génération.
+- [[Préparation des rooms|Room-preparation]] : `/organize-room`, inscriptions, envoi des YAML, disponibilité, relances, ZIP et nettoyage automatique.
 - [[Administration et sécurité|Administration-and-security]] : rôles AST, propriétaire d’instance et modèle de sécurité.
 - [[Données et migrations|Data-and-migrations]] : SQLite, sauvegardes et ancienne migration de chiffrement.
 - [[Dépannage|Troubleshooting]] : erreurs fréquentes, dont `413 Request Entity Too Large`.
